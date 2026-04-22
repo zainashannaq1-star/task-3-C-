@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace zaina_task_3C_
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //part 1
+            List<string> student  = new List<string>();
+
+            for(int i = 0; i < 5; i++)
+            {
+                Console.Write("Enter student name: ");
+                string name=  Console.ReadLine();
+               name= name.Trim().ToUpper();
+                student.Add(name);
+
+
+            }
+            Console.WriteLine();
+            for (int j = 0; j < student.Count; j++) {
+                Console.WriteLine(student[j]);
+
+               }
+
+            //part 2
+
+            Console.Write("\nEnter name to search: ");
+            string enter = Console.ReadLine();
+            enter = enter.Trim().ToUpper();
+            if (student.Contains(enter))
+            {
+                Console.WriteLine("Student Found");
+            }
+            else
+            {
+                Console.WriteLine("Student Not Found");
+            }
+            //part 3
+            Console.Write("\nEnter name to remove: ");
+            string ensert = Console.ReadLine();
+            ensert = ensert.Trim().ToUpper();
+            if (student.Contains(ensert))
+            {
+                student.Remove(ensert);
+                Console.WriteLine("Student removed successfully"); ;
+            }
+            else
+            {
+
+                Console.WriteLine("Student not found");
+            }
+
+            //part 4
+            student.Sort();
+            for (int k = 0; k < student.Count; k++)
+            {
+                Console.WriteLine(student[k]);
+            }
+
+            //part 5
+            Console.Write("\nEnter skills (comma separated): ");
+            string input = Console.ReadLine();
+
+            string[] skills = input.Split(',');
+
+            for (int i = 0; i < skills.Length; i++)
+            {
+                Console.WriteLine(skills[i].Trim());
+            }
+
+            //part 6
+
+            // إنشاء مصفوفة 2D
+            int[,] grades = new int[3, 3];
+
+            // إدخال العلامات
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine("Enter grades for student " + (i + 1));
+
+                for (int j = 0; j < 3; j++)
+                {
+                    Console.Write("Subject " + (j + 1) + ": ");
+                    grades[i, j] = Convert.ToInt32(Console.ReadLine());
+                }
+            }
+
+            // طباعة العلامات
+            Console.WriteLine("\nAll Grades:");
+
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    Console.Write(grades[i, j] + " ");
+                }
+                Console.WriteLine();
+            }
+
+            // تعديل علامة
+            grades[0, 0] = 100;
+
+            Console.WriteLine("\nAfter تعديل علامة:");
+
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    Console.Write(grades[i, j] + " ");
+                }
+                Console.WriteLine();
+            }
+
+            //part 7
+
+            int[][] exams = new int[3][];
+
+            // تحديد حجم كل طالب
+            exams[0] = new int[2]; // طالب 1 عنده 2 امتحان
+            exams[1] = new int[3]; // طالب 2 عنده 3 امتحانات
+            exams[2] = new int[4]; // طالب 3 عنده 4 امتحانات
+
+            // إدخال القيم
+            for (int i = 0; i < exams.Length; i++)
+            {
+                Console.WriteLine("Enter grades for student " + (i + 1));
+
+                for (int j = 0; j < exams[i].Length; j++)
+                {
+                    Console.Write("Exam " + (j + 1) + ": ");
+                    exams[i][j] = Convert.ToInt32(Console.ReadLine());
+                }
+            }
+
+            // طباعة القيم
+            Console.WriteLine("\nAll Exam Scores:");
+
+            for (int i = 0; i < exams.Length; i++)
+            {
+                Console.Write("Student " + (i + 1) + ": ");
+
+                for (int j = 0; j < exams[i].Length; j++)
+                {
+                    Console.Write(exams[i][j] + " ");
+                }
+
+                Console.WriteLine();
+            }
+
+
+            //part 8
+
+
+            Console.Write("\nEnter admin password: ");
+            string pasword = Console.ReadLine();
+            pasword = pasword.Trim().ToUpper();
+            if (pasword == "ADMIN123")
+            {
+
+                Console.WriteLine("Access Granted ");
+
+            }
+            else
+            {
+                Console.WriteLine("Access Denied");
+            }
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+    }
+}
